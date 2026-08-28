@@ -1,31 +1,28 @@
-<header class="border-b border-slate-200 bg-white/80 backdrop-blur sticky top-0 z-50">
-  <nav class="max-w-4xl mx-auto px-4 flex items-center justify-between h-16">
-    <a href="{{ '/' | relative_url }}" class="text-lg font-semibold text-slate-900">Your Name</a>
+<header class="site-header">
+  <nav class="nav">
+    <a href="{{ '/' | relative_url }}" class="nav-brand">Your Name</a>
 
     <button
       id="nav-toggle"
       type="button"
-      class="md:hidden inline-flex items-center justify-center p-2 rounded-md text-slate-600 hover:bg-slate-100"
+      class="nav-toggle"
       aria-label="Toggle navigation"
       aria-expanded="false"
-      aria-controls="nav-links"
+      aria-controls="nav-links-mobile"
     >
-      <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
         <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
       </svg>
     </button>
 
-    <ul id="nav-links" class="hidden md:flex md:items-center gap-8 text-sm font-medium">
+    <ul class="nav-links">
       {% assign nav_pages = "/::Home|/about/::About|/projects/::Projects|/contact/::Contact" | split: "|" %}
       {% for entry in nav_pages %}
         {% assign parts = entry | split: "::" %}
         {% assign href = parts[0] %}
         {% assign label = parts[1] %}
         <li>
-          <a
-            href="{{ href | relative_url }}"
-            class="transition-colors {% if page.url == href %}text-accent{% else %}text-slate-600 hover:text-slate-900{% endif %}"
-          >
+          <a href="{{ href | relative_url }}" {% if page.url == href %}class="active"{% endif %}>
             {{ label }}
           </a>
         </li>
@@ -33,17 +30,14 @@
     </ul>
   </nav>
 
-  <ul id="nav-links-mobile" class="hidden md:hidden flex-col gap-1 px-4 pb-4 text-sm font-medium">
+  <ul id="nav-links-mobile" class="nav-links-mobile">
     {% assign nav_pages = "/::Home|/about/::About|/projects/::Projects|/contact/::Contact" | split: "|" %}
     {% for entry in nav_pages %}
       {% assign parts = entry | split: "::" %}
       {% assign href = parts[0] %}
       {% assign label = parts[1] %}
       <li>
-        <a
-          href="{{ href | relative_url }}"
-          class="block py-2 {% if page.url == href %}text-accent{% else %}text-slate-600 hover:text-slate-900{% endif %}"
-        >
+        <a href="{{ href | relative_url }}" {% if page.url == href %}class="active"{% endif %}>
           {{ label }}
         </a>
       </li>
@@ -57,10 +51,8 @@
     var mobileMenu = document.getElementById("nav-links-mobile");
     if (!toggle || !mobileMenu) return;
     toggle.addEventListener("click", function () {
-      var isOpen = !mobileMenu.classList.contains("hidden");
-      mobileMenu.classList.toggle("hidden");
-      mobileMenu.classList.toggle("flex");
-      toggle.setAttribute("aria-expanded", String(!isOpen));
+      var isOpen = mobileMenu.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", String(isOpen));
     });
   })();
 </script>

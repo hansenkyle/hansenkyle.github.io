@@ -6,12 +6,12 @@ baseurl: ""
 markdown: kramdown
 permalink: pretty
 
+plugins:
+  - jekyll-sitemap
+
 exclude:
-  - node_modules
-  - package.json
-  - package-lock.json
-  - tailwind.config.js
-  - postcss.config.js
   - README.md
   - Gemfile
   - Gemfile.lock
+  - vendor
+  - .bundle
