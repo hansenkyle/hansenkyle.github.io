@@ -21,11 +21,10 @@
         {% assign parts = entry | split: "::" %}
         {% assign href = parts[0] %}
         {% assign label = parts[1] %}
-        {% assign is_active = page.url == href %}
         <li>
           <a
             href="{{ href | relative_url }}"
-            class="transition-colors {% if is_active %}text-accent{% else %}text-slate-600 hover:text-slate-900{% endif %}"
+            class="transition-colors {% if page.url == href %}text-accent{% else %}text-slate-600 hover:text-slate-900{% endif %}"
           >
             {{ label }}
           </a>
@@ -40,11 +39,10 @@
       {% assign parts = entry | split: "::" %}
       {% assign href = parts[0] %}
       {% assign label = parts[1] %}
-      {% assign is_active = page.url == href %}
       <li>
         <a
           href="{{ href | relative_url }}"
-          class="block py-2 {% if is_active %}text-accent{% else %}text-slate-600 hover:text-slate-900{% endif %}"
+          class="block py-2 {% if page.url == href %}text-accent{% else %}text-slate-600 hover:text-slate-900{% endif %}"
         >
           {{ label }}
         </a>
