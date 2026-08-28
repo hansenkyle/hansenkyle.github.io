@@ -1,0 +1,17 @@
+title: Your Name
+description: Portfolio site
+url: "https://hansenkyle.github.io"
+baseurl: ""
+
+markdown: kramdown
+permalink: pretty
+
+exclude:
+  - node_modules
+  - package.json
+  - package-lock.json
+  - tailwind.config.js
+  - postcss.config.js
+  - README.md
+  - Gemfile
+  - Gemfile.lock

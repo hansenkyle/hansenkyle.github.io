@@ -1,0 +1,8 @@
+node_modules/
+_site/
+.jekyll-cache/
+.jekyll-metadata
+assets/css/main.css
+.bundle/
+vendor/
+.DS_Store
